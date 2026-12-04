@@ -1,4 +1,4 @@
-# 麦わらのルフィ · Straw Hat Luffy
+# Straw Hat Luffy
 
 A single-screen React (Vite) page. Chibi Luffy bobs in a little wooden boat on the sea. He watches
 your cursor, blushes if you linger on him, laughs when you click, and chases his hat when a sea
