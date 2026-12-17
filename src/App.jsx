@@ -6,15 +6,15 @@ import Poster from './components/Poster';
 const START_BOUNTY = 30_000_000;
 
 const POPS = {
-  laugh: { kind: 'shi', text: ['シシシッ!', 'シシシ!', 'しししっ'] },
-  blush: { kind: 'tere', text: ['照れ…', 'えへへ'] },
-  wind: { kind: 'wind', text: ['ビュオォ!'] },
-  hatOff: { kind: 'hat', text: ['ぼうし!?'] },
-  stretch: { kind: 'gomu', text: ['ゴムゴムの〜!'] },
-  catch: { kind: 'catch', text: ['キャッチ!'] },
-  don: { kind: 'don', text: ['ドン!!'] },
-  meat: { kind: 'meat', text: ['ニク!!', 'うめぇ!'] },
-  splash: { kind: 'small', text: ['ちゃぷ'] },
+  laugh: { kind: 'laugh', text: ['Shishishi!', 'Shishi!', 'Shishishi!'] },
+  blush: { kind: 'blush', text: ['Blush...', 'Hehe'] },
+  wind: { kind: 'wind', text: ['Woooo!'] },
+  hatOff: { kind: 'hat', text: ['Hat!?'] },
+  stretch: { kind: 'gomu', text: ['Gomu Gomu no Mi!'] },
+  catch: { kind: 'catch', text: ['Catch!'] },
+  don: { kind: 'don', text: ['Don!'] },
+  meat: { kind: 'meat', text: ['Meat!!', 'Yummy!'] },
+  splash: { kind: 'small', text: ['Splash'] },
 };
 
 const REWARD = {
@@ -175,9 +175,9 @@ export default function App() {
 
       <div className="ui">
         <header className="brand">
-          <p className="brand__eyebrow"><span>麦わらの一味</span> · Captain · No.001</p>
+          <p className="brand__eyebrow"><span>Straw Hat Crew</span> · Captain · No.001</p>
           <h1 className="brand__title">
-            <span className="brand__jp">麦わらのルフィ</span>
+            <span className="brand__jp">Straw Hat Luffy</span>
             <span className="brand__en">Straw Hat Luffy</span>
           </h1>
         </header>
@@ -211,18 +211,18 @@ export default function App() {
           onReset={() => setCrew({ bounty: START_BOUNTY, laugh: 0, gust: 0, meat: 0 })}
         />
 
-        <p className="vertical" aria-hidden="true">モンキー・D・ルフィ</p>
+        <p className="vertical" aria-hidden="true">Monkey D. Luffy</p>
 
         <div className="dock" role="group" aria-label="Make Luffy react">
           <div className="dock__actions">
             <button type="button" className="act act--laugh" onClick={() => engineRef.current?.laugh()}>
-              <b aria-hidden="true">笑</b> Laugh <kbd>L</kbd>
+              <b>Laugh</b> Laugh <kbd>L</kbd>
             </button>
             <button type="button" className="act act--gust" onClick={() => engineRef.current?.gust()}>
-              <b aria-hidden="true">風</b> Gust <kbd>G</kbd>
+              <b>Gust</b> Gust <kbd>G</kbd>
             </button>
             <button type="button" className="act act--meat" onClick={feed} disabled={!meatReady} title={meatReady ? 'Feed him (F)' : 'The meat is still coming back…'}>
-              <b aria-hidden="true">肉</b> Feed <kbd>F</kbd>
+              <b>Feed</b> Feed <kbd>F</kbd>
             </button>
           </div>
           <p className="dock__hints">
