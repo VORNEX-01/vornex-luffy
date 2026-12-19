@@ -182,7 +182,7 @@ export default function App() {
 
       <div className="ui">
         <header className="brand">
-          <p className="brand__eyebrow"><span>Straw Hat Crew</span> Â· Captain Â· No.001</p>
+          <p className="brand__eyebrow"><span>Straw Hat Crew</span> / Captain / No.001</p>
           <h1 className="brand__title">
             <span className="brand__jp">Straw Hat Luffy</span>
             <span className="brand__en">Straw Hat Luffy</span>
@@ -251,7 +251,7 @@ export default function App() {
             <button type="button" className="act act--gust" onClick={() => engineRef.current?.gust()}>
               <b>Gust</b> Gust <kbd>G</kbd>
             </button>
-            <button type="button" className="act act--meat" onClick={feed} disabled={!meatReady} title={meatReady ? 'Feed him (F)' : 'The meat is still coming backâ€¦'}>
+            <button type="button" className="act act--meat" onClick={feed} disabled={!meatReady} title={meatReady ? 'Feed him (F)' : 'The meat is still coming backÃ¢â‚¬Â¦'}>
               <b>Feed</b> Feed <kbd>F</kbd>
             </button>
           </div>
