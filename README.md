@@ -4,10 +4,6 @@ A small interactive voyage with Monkey D. Luffy, built for the browser. A living
 
 **Live Demo:** [vornex-luffy.netlify.app](https://vornex-luffy.netlify.app/)
 
-<p align="center">
-  <img src="public/screenshots/voyage.png" alt="Straw Hat Luffy sailing through a moonlit ocean" width="100%" />
-</p>
-
 ## Experience
 
 - **A living sea** — animated sky, drifting clouds, stars, moonlight, ocean movement, reflections and a gently rocking boat.
