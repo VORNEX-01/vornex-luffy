@@ -8,10 +8,6 @@ A small interactive voyage with Monkey D. Luffy, built for the browser. A living
   <img src="public/screenshots/voyage.png" alt="Straw Hat Luffy sailing through a moonlit ocean" width="100%" />
 </p>
 
-<p align="center">
-  <img src="public/screenshots/ship-settings.png" alt="In-game ship settings panel" width="100%" />
-</p>
-
 ## Experience
 
 - **A living sea** — animated sky, drifting clouds, stars, moonlight, ocean movement, reflections and a gently rocking boat.
