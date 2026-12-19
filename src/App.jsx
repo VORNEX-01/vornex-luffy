@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createEngine } from './scene/engine';
 import { createAudio } from './audio';
 import Poster from './components/Poster';
+import HarborPanel from './components/HarborPanel';
+import './components/HarborPanel.css';
 
 const START_BOUNTY = 30_000_000;
 
@@ -52,6 +54,8 @@ export default function App() {
   const [bump, setBump] = useState(null);
   const [pops, setPops] = useState([]);
   const [meatReady, setMeatReady] = useState(true);
+  const [activePanel, setActivePanel] = useState(null);
+  const [volume, setVolume] = useState(() => read('luffy-volume', 55));
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -62,7 +66,11 @@ export default function App() {
 
   useEffect(() => { write('luffy-crew', crew); }, [crew]);
 
-  // If the sprite atlas is slow or unavailable, still reveal the UI and scene
+  useEffect(() => {
+    audioRef.current.setVolume(volume / 100);
+    write('luffy-volume', volume);
+  }, [volume]);
+
   useEffect(() => {
     if (ready) return;
     const t = window.setTimeout(() => setReady(true), 4000);
@@ -92,7 +100,6 @@ export default function App() {
     setBump({ amount, id: Date.now() });
   }, []);
 
-  // the scene
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const engine = createEngine({
@@ -120,7 +127,7 @@ export default function App() {
           const el = stageRef.current?.querySelector('.world');
           if (el) {
             el.classList.remove('is-shaking');
-            void el.offsetWidth;          // restart the animation
+            void el.offsetWidth;
             el.classList.add('is-shaking');
           }
         }
@@ -139,12 +146,12 @@ export default function App() {
 
   const feed = useCallback(() => { engineRef.current?.feed(); }, []);
 
-  // keyboard
   useEffect(() => {
     const onKey = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       const eng = engineRef.current;
+      if (k === 'escape') { setActivePanel(null); return; }
       if (k === 'l') eng?.laugh();
       else if (k === 'g') eng?.gust();
       else if (k === 'f') eng?.feed();
@@ -175,7 +182,7 @@ export default function App() {
 
       <div className="ui">
         <header className="brand">
-          <p className="brand__eyebrow"><span>Straw Hat Crew</span> · Captain · No.001</p>
+          <p className="brand__eyebrow"><span>Straw Hat Crew</span> Â· Captain Â· No.001</p>
           <h1 className="brand__title">
             <span className="brand__jp">Straw Hat Luffy</span>
             <span className="brand__en">Straw Hat Luffy</span>
@@ -202,6 +209,16 @@ export default function App() {
           >
             {sound ? <SoundIcon /> : <MuteIcon />}
           </button>
+          <button
+            type="button"
+            className={'chip-btn' + (activePanel ? ' is-on' : '')}
+            onClick={() => setActivePanel(p => p ? null : 'crew')}
+            aria-label="Open crew log and settings"
+            aria-expanded={Boolean(activePanel)}
+            title="Crew log and settings"
+          >
+            <BookIcon />
+          </button>
         </div>
 
         <Poster
@@ -209,6 +226,19 @@ export default function App() {
           bump={bump}
           portrait={portrait}
           onReset={() => setCrew({ bounty: START_BOUNTY, laugh: 0, gust: 0, meat: 0 })}
+        />
+
+        <HarborPanel
+          activePanel={activePanel}
+          onPanelChange={setActivePanel}
+          onClose={() => setActivePanel(null)}
+          crew={crew}
+          sound={sound}
+          onSoundToggle={toggleSound}
+          volume={volume}
+          onVolumeChange={setVolume}
+          theme={theme}
+          onThemeToggle={() => setTheme(t => (t === 'day' ? 'night' : 'day'))}
         />
 
         <p className="vertical" aria-hidden="true">Monkey D. Luffy</p>
@@ -221,7 +251,7 @@ export default function App() {
             <button type="button" className="act act--gust" onClick={() => engineRef.current?.gust()}>
               <b>Gust</b> Gust <kbd>G</kbd>
             </button>
-            <button type="button" className="act act--meat" onClick={feed} disabled={!meatReady} title={meatReady ? 'Feed him (F)' : 'The meat is still coming back…'}>
+            <button type="button" className="act act--meat" onClick={feed} disabled={!meatReady} title={meatReady ? 'Feed him (F)' : 'The meat is still coming backâ€¦'}>
               <b>Feed</b> Feed <kbd>F</kbd>
             </button>
           </div>
@@ -246,6 +276,7 @@ export default function App() {
           ))}
         </div>
 
+        <footer className="site-credit" aria-label="Made by Vornex">MADE BY <span>VORNEX</span></footer>
       </div>
     </main>
   );
@@ -279,6 +310,14 @@ function MuteIcon() {
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
       <path d="M16 9.5l5 5M21 9.5l-5 5" />
+    </svg>
+  );
+}
+function BookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z" />
+      <path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h6" />
     </svg>
   );
 }

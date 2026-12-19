@@ -1,16 +1,17 @@
-/* Tiny WebAudio synth - every sound is generated, nothing to download. Off until the visitor turns it on. */
+/* Tiny WebAudio synth - generated locally, with user-controlled master volume. */
 export function createAudio() {
   let ctx = null;
   let master = null;
   let noiseBuf = null;
   let ambient = null;
   let on = false;
+  let volume = 0.55;
 
   function init() {
     if (ctx) return;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain();
-    master.gain.value = 0.55;
+    master.gain.value = volume;
     master.connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -74,13 +75,12 @@ export function createAudio() {
     s.connect(lp).connect(g).connect(master);
     s.start();
     lfo.start();
-    // ease the waves in instead of cutting them on
     g.gain.exponentialRampToValueAtTime(0.045, ctx.currentTime + 0.9);
     ambient = { s, lfo, g };
   }
 
   const sounds = {
-    laugh() {             // shi-shi-shi
+    laugh() {
       const t = now();
       for (let i = 0; i < 3; i++) {
         hiss(t + i * 0.12, 0.07, 'bandpass', 4200, 1.4, 0.32);
@@ -95,7 +95,7 @@ export function createAudio() {
     wind() {
       hiss(now(), 1.6, 'bandpass', 280, 0.9, 0.55, 1900);
     },
-    stretch() {           // a rubbery boing
+    stretch() {
       const t = now();
       const o = tone('sine', 150, 560, t, 0.55, 0.22);
       const v = ctx.createOscillator();
@@ -117,7 +117,7 @@ export function createAudio() {
       tone('triangle', 220, 90, t, 0.18, 0.3);
       hiss(t, 0.3, 'lowpass', 1100, 0.7, 0.5);
     },
-    meat() {              // chomp chomp
+    meat() {
       const t = now();
       for (let i = 0; i < 3; i++) hiss(t + i * 0.13, 0.06, 'lowpass', 1600, 1, 0.45);
     },
@@ -133,6 +133,10 @@ export function createAudio() {
 
   return {
     get enabled() { return on; },
+    setVolume(value) {
+      volume = Math.max(0, Math.min(1, Number(value) || 0));
+      if (master && ctx) master.gain.setTargetAtTime(volume, ctx.currentTime, 0.08);
+    },
     setEnabled(v) {
       on = v;
       if (v) {
@@ -140,7 +144,6 @@ export function createAudio() {
         ctx.resume();
         if (!ambient) startAmbient();
       } else if (ambient) {
-        // fade the sea out over half a second, then release the nodes
         const a = ambient;
         ambient = null;
         try {
